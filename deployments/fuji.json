@@ -1,0 +1,9 @@
+{
+  "network": "fuji",
+  "chainId": "43113",
+  "contracts": {
+    "ProductRegistry": "0x7E713f9449bE814b3cAAc1ecbA47429De148E70B"
+  },
+  "deployer": "0x5d51c91125b1E21128534F3a2F6Cf97b08B98810",
+  "timestamp": "2026-08-17T15:04:01.858Z"
+}
