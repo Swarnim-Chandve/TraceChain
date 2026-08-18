@@ -62,7 +62,12 @@ class ContractService {
       logger.info(`Contract initialized at ${this.contractAddress}`);
     } catch (error) {
       logger.error('Failed to initialize contract service', error);
-      throw error;
+    }
+  }
+
+  async ensureInitialized() {
+    if (!this.contract || !this.provider) {
+      await this.initialize();
     }
   }
 
@@ -177,6 +182,7 @@ class ContractService {
    */
   async verifyProduct(productId) {
     try {
+      await this.ensureInitialized();
       const pk = this.privateKey || process.env.PRIVATE_KEY;
       let txHash = null;
 
@@ -222,6 +228,7 @@ class ContractService {
    */
   async getProduct(productId) {
     try {
+      await this.ensureInitialized();
       const product = await this.contract.getProduct(BigInt(productId));
 
       return {
@@ -256,6 +263,7 @@ class ContractService {
    */
   async getCustodyHistory(productId) {
     try {
+      await this.ensureInitialized();
       const history = await this.contract.getCustodyHistory(BigInt(productId));
 
       return history.map(record => ({
@@ -278,6 +286,7 @@ class ContractService {
    */
   async getCurrentCustodian(productId) {
     try {
+      await this.ensureInitialized();
       return await this.contract.currentCustodian(BigInt(productId));
     } catch (error) {
       logger.error(`Failed to get current custodian for product ${productId}`, error);
@@ -295,6 +304,7 @@ class ContractService {
    */
   async getProductWithHistory(productId) {
     try {
+      await this.ensureInitialized();
       const [product, history, currentCustodian] = await Promise.all([
         this.getProduct(productId),
         this.getCustodyHistory(productId),
@@ -317,6 +327,7 @@ class ContractService {
    */
   async getTotalProducts() {
     try {
+      await this.ensureInitialized();
       const total = await this.contract.getTotalProducts();
       return Number(total);
     } catch (error) {
